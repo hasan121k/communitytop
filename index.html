@@ -1,0 +1,188 @@
+<!-- User Script Full Updated Code -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>💋🌸💋</title>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+<style>
+  /* স্টাইল আগের মতোই রাখা হয়েছে */
+  html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: linear-gradient(135deg, #0a2e0a 0%, #1a3a1a 100%); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; transition: background 0.5s ease; }
+  #lockScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; color: red; z-index: 100000; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 24px; font-weight: bold; text-shadow: 0 0 10px red; }
+  .bg-animation { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(transparent 95%, rgba(255, 255, 255, 0.1) 50%), linear-gradient(90deg, transparent 95%, rgba(0, 100, 200, 0.1) 50%); background-size: 30px 30px; z-index: 0; }
+  .iframe-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; display: flex; justify-content: center; }
+  iframe { width: 100%; max-width: 450px; height: 100%; border: none; background: #000; }
+  .box-container { position: fixed; top: 100px; left: 20px; width: 185px; z-index: 9999; touch-action: none; display: block; }
+  .box-container::before { content: ''; position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; background: linear-gradient(45deg, #ff0000, #ffffff, #0066cc, #ff0000); background-size: 400%; border-radius: 20px; z-index: -1; animation: glowing 4s linear infinite; filter: blur(10px); }
+  @keyframes glowing { 0% { background-position: 0 0; } 50% { background-position: 400% 0; } 100% { background-position: 0 0; } }
+  .box { background: rgba(10, 20, 30, 0.96); border-radius: 18px; color: #fff; padding: 12px 10px; text-align: center; border: 1.5px solid rgba(255, 255, 255, 0.3); }
+  .box-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 0, 0, 0.3); }
+  .header-left { display: flex; align-items: center; gap: 6px; }
+  .header-logo { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #ffffff; object-fit: cover; }
+  .title { font-size: 10px; font-weight: 900; color: #ffffff; text-shadow: 0 0 5px #ff0000; }
+  .tg-link { background: #0066cc; border-radius: 50%; padding: 5px; display: flex; text-decoration: none; }
+  .tg-link img { width: 14px; height: 14px; }
+  input { width: 88%; padding: 7px; background: linear-gradient(135deg, #1a1a1a 0%, #2d1b69 100%); border: 1px solid #ff0000; border-radius: 8px; color: #fff; margin-bottom: 10px; font-size: 11px; text-align: center; outline: none; box-shadow: 0 0 5px rgba(255, 0, 0, 0.5); }
+  .btn-login { width: 95%; padding: 10px 0; border-radius: 10px; border: none; font-size: 11px; font-weight: bold; cursor: pointer; background: linear-gradient(135deg, #ffffff 0%, #ff6600 100%); color: #000; box-shadow: 0 4px 10px rgba(255, 255, 255, 0.3); margin-bottom: 8px; transition: all 0.3s ease; }
+  .signal-area { margin: 10px 0; background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(0, 100, 200, 0.15) 100%); border-radius: 12px; padding: 10px; border: 1px solid rgba(255, 255, 255, 0.2); }
+  .signal-text { font-size: 20px; font-weight: 900; color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+  .timer { font-size: 13px; color: #ffffff; font-weight: bold; }
+  .ai-status { font-size: 8px; color: #00ffff; margin-top: 5px; display: flex; align-items: center; justify-content: center; gap: 3px; }
+  .ai-dot { width: 6px; height: 6px; background: #00ff00; border-radius: 50%; animation: pulse 2s infinite; }
+  #floatingLogo { position: fixed; top: 40%; left: 10px; width: 60px; height: 60px; z-index: 10000; display: none; touch-action: none; cursor: grab; }
+  #floatingLogo img { width: 100%; height: 100%; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 0 20px #ff0000; }
+  .music-fab { position: fixed; bottom: 25px; right: 20px; width: 50px; height: 50px; background: linear-gradient(135deg, #ffffff 0%, #ff6600 100%); border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 10000; cursor: pointer; font-size: 24px; box-shadow: 0 0 15px #ff0000; transition: all 0.3s ease; }
+</style>
+</head>
+<body>
+
+<div id="lockScreen">DEVICE LOCKED BY ADMIN<br><span id="myIdLock" style="color:white; font-size:12px; margin-top: 10px;"></span></div>
+<div class="bg-animation"></div>
+
+<div class="iframe-container">
+    <!-- এখানে id="mainSite" যোগ করা হয়েছে -->
+    <iframe id="mainSite" src="https://hgnice1.com/#/register?invitationCode=546521067725"></iframe>
+</div>
+
+<div class="box-container" id="mainContainer">
+  <div class="box">
+    <div class="box-header">
+      <div class="header-left">
+        <img id="logoImg" src="https://files.catbox.moe/dhc4bm.jpg" class="header-logo">
+        <div class="title" id="mainTitle">MR MONIRUL AI HACK</div>
+      </div>
+      <a href="#" id="tgLink1" target="_blank" class="tg-link">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="TG">
+      </a>
+    </div>
+    <div id="loginSection">
+      <input type="text" id="passInput" placeholder="PASSWORD">
+      <input type="text" id="userInputName" placeholder="YOUR NAME"> 
+      <button class="btn-login" id="loginBtn">LOGIN</button>
+    </div>
+    <div id="signalSection" style="display:none;">
+      <div id="timeText" style="font-size:10px; color:#aaa; margin-bottom:4px;">00:00:00</div>
+      <div class="signal-area">
+        <div style="font-size:9px; color:#ccc;">AI PREDICTION</div>
+        <div id="signalResult" class="signal-text">WAIT</div>
+        <div class="timer"><span id="timerCount">30</span>s</div>
+        <div class="ai-status"><div class="ai-dot"></div><span>AI ANALYZING</span></div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; padding:0 5px;">
+      <button class="btn-small" style="background:#333; flex:1; padding:8px; border:none; color:white; border-radius:8px;" id="hideBtn">HIDE</button>
+      <button class="btn-small" style="background:#cc0000; flex:1; padding:8px; border:none; color:white; border-radius:8px;" id="exitBtn">EXIT</button>
+    </div>
+    <div id="devID" style="font-size:8px; color:#888; margin-top:8px;">ID: LOADING</div>
+  </div>
+</div>
+
+<div id="floatingLogo"><img id="floatLogoImg" src="https://files.catbox.moe/dhc4bm.jpg"></div>
+<div class="music-fab" id="musicBtn">🎵</div>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBKyQE2k-5Cage3XGtilfS_NP0ppyAGm-k",
+    authDomain: "sojol-9f6e0.firebaseapp.com",
+    databaseURL: "https://sojol-9f6e0-default-rtdb.firebaseio.com",
+    projectId: "sojol-9f6e0",
+    storageBucket: "sojol-9f6e0.firebasestorage.app",
+    messagingSenderId: "180898100179",
+    appId: "1:180898100179:web:e919385c73f91a356eb526",
+    measurementId: "G-5QFLQL8ZHR"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  let myId = localStorage.getItem("rhk_id") || "RHK-" + Math.floor(1000 + Math.random() * 9000);
+  localStorage.setItem("rhk_id", myId);
+  document.getElementById("devID").innerText = "ID: " + myId;
+  document.getElementById("myIdLock").innerText = "ID: " + myId;
+
+  let adminPass = "ARYA89X"; 
+  let tgLink2 = "http://t.me/Mr_Monirul_Leader"; 
+  let audio = new Audio(); audio.loop = true;
+  let isPlaying = false;
+  let adminResult = null;
+
+  // ফায়ারবেস থেকে সেটিংস লোড করা
+  db.ref('settings/password').on('value', s => { if(s.val()) adminPass = s.val(); });
+  db.ref('settings/musicUrl').on('value', s => { if(s.val()) audio.src = s.val(); });
+  db.ref('settings/titleText').on('value', s => { if(s.val()) document.getElementById('mainTitle').innerText = s.val(); });
+  db.ref('settings/logoUrl').on('value', s => { 
+    if(s.val()) { document.getElementById('logoImg').src = s.val(); document.getElementById('floatLogoImg').src = s.val(); }
+  });
+  
+  // গুরুত্বপূর্ণ: সাইট ইউআরএল কন্ট্রোল
+  db.ref('settings/siteUrl').on('value', s => { 
+    if(s.val()) { document.getElementById('mainSite').src = s.val(); }
+  });
+
+  db.ref('settings/tgLink1').on('value', s => { if(s.val()) document.getElementById('tgLink1').href = s.val(); });
+  db.ref('settings/tgLink2').on('value', s => { if(s.val()) tgLink2 = s.val(); });
+  db.ref('blockedDevices/' + myId).on('value', s => { document.getElementById("lockScreen").style.display = s.val() === true ? "flex" : "none"; });
+  db.ref('settings/result').on('value', s => { adminResult = s.val(); });
+
+  document.getElementById("loginBtn").onclick = () => {
+    const enteredPass = document.getElementById("passInput").value.trim();
+    const enteredName = document.getElementById("userInputName").value.trim() || "Unknown";
+    if(enteredPass === adminPass) {
+      db.ref('devices/' + myId).set({ id: myId, name: enteredName, lastActive: Date.now() });
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("signalSection").style.display = "block";
+      startSignals();
+    } else { window.open(tgLink2, "_blank"); }
+  };
+
+  function makeDraggable(el, isLogo = false) {
+    let p1=0, p2=0, p3=0, p4=0, moved=false;
+    const start = (e) => {
+      if(e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+      moved=false; let ev=e.type.includes('touch')?e.touches[0]:e; p3=ev.clientX; p4=ev.clientY;
+      document.onmousemove=move; document.ontouchmove=move; document.onmouseup=end; document.ontouchend=end;
+    };
+    const move = (e) => {
+      moved=true; let ev=e.type.includes('touch')?e.touches[0]:e; p1=p3-ev.clientX; p2=p4-ev.clientY; p3=ev.clientX; p4=ev.clientY;
+      el.style.top=(el.offsetTop-p2)+"px"; el.style.left=(el.offsetLeft-p1)+"px";
+    };
+    const end = () => {
+      document.onmousemove=null; document.ontouchmove=null; document.onmouseup=null; document.ontouchend=null;
+      if(isLogo && !moved) { document.getElementById("mainContainer").style.display = "block"; document.getElementById("floatingLogo").style.display = "none"; }
+    };
+    el.onmousedown=start; el.ontouchstart=start;
+  }
+  makeDraggable(document.getElementById("mainContainer"));
+  makeDraggable(document.getElementById("floatingLogo"), true);
+
+  document.getElementById("musicBtn").onclick = () => {
+    if(!audio.src) return alert("No Music Set");
+    if(!isPlaying) audio.play(); else audio.pause();
+    isPlaying = !isPlaying;
+    document.getElementById("musicBtn").innerText = isPlaying ? "⏸️" : "🎵";
+  };
+  document.getElementById("hideBtn").onclick = () => { document.getElementById("mainContainer").style.display = "none"; document.getElementById("floatingLogo").style.display = "block"; };
+  document.getElementById("exitBtn").onclick = () => { if(confirm("Exit?")) location.reload(); };
+
+  let lastInterval = -1;
+  function startSignals() {
+    setInterval(() => {
+      let now = new Date(); let ms = now.getTime();
+      let interval = Math.floor(ms / 30000);
+      document.getElementById("timerCount").innerText = 30 - (Math.floor(ms / 1000) % 30);
+      document.getElementById("timeText").innerText = now.toLocaleTimeString();
+      if(interval !== lastInterval) {
+        lastInterval = interval;
+        let el = document.getElementById("signalResult");
+        el.innerText = (adminResult && adminResult !== "WAIT") ? adminResult : (Math.random() > 0.5 ? "BIG" : "SMALL");
+        el.style.color = el.innerText === "BIG" ? "#00ff00" : "#00ffff";
+        document.querySelector('.ai-status span').innerText = "AI PREDICTED";
+        setTimeout(() => { document.querySelector('.ai-status span').innerText = "AI ANALYZING"; }, 2000);
+      }
+    }, 1000);
+  }
+</script>
+</body>
+</html>
